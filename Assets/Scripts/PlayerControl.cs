@@ -13,7 +13,11 @@ public sealed class PlayerControl : Singleton<PlayerControl>
     }
     private void Update()
     {
-        if (!_canWalk) return;
+        if (!_canWalk)
+        {
+            _rb.linearVelocity = Vector2.zero;
+            return;
+        } 
         Vector2 input = new Vector2();
         if (Keyboard.current != null)
         {

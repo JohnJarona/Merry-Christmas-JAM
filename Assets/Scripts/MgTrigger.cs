@@ -8,6 +8,13 @@ public sealed class MgTrigger : MonoBehaviour
     [SerializeField] private MinigameBase _myMinigame;
     private bool _canActivate;
     private bool _isMgActive;
+    private void OnValidate()
+    {
+        if (_myMinigame != null)
+        {
+            gameObject.name = $"MgTrigger_({_myMinigame.GetType().Name})";
+        }
+    }
     private void Start()
     {
         _pressKeyObj.SetActive(false);
@@ -34,7 +41,6 @@ public sealed class MgTrigger : MonoBehaviour
         {
             _isMgActive = true;
             SetActivePressKey(false);
-            PlayerControl.Instance.SetCanWalk(false);
             MinigamesManager.Instance.StartMinigame(_myMinigame);
         }
     }
