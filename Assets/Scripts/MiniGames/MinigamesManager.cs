@@ -13,6 +13,7 @@ public class MinigamesManager : Singleton<MinigamesManager>
     }
     public void ExitMiniGame()
     {
+        PlayerControl.Instance.SetCanWalk(true);
         _currentMg.SetActive(false);
         _minigamesBg.SetActive(false);
     }
