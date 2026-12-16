@@ -1,6 +1,11 @@
 using UnityEngine;
-
-public abstract class MinigameBase : MonoBehaviour
+namespace Minigames
 {
-    
+    public abstract class MinigameBase : MonoBehaviour
+    {
+        public void SetActive(bool value)
+        {
+            gameObject.SetActive(value);
+        }
+    }
 }

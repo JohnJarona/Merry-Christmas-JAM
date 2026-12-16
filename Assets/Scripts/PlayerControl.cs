@@ -1,18 +1,29 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public sealed class PlayerControl : MonoBehaviour
+public sealed class PlayerControl : Singleton<PlayerControl>
 {
     [SerializeField] private Rigidbody2D _rb;
-    [SerializeField] private float _walkSpd = 1;
-    public void Update()
+    [SerializeField] private SpriteRenderer _mainSprRe;
+    [SerializeField] private float _walkSpd = 5;
+    private bool _canWalk = true;
+    public void SetCanWalk(bool value)
     {
+        _canWalk = value;
+    }
+    private void Update()
+    {
+        if (!_canWalk) return;
         Vector2 input = new Vector2();
         if (Keyboard.current != null)
         {
-            input.x += (Keyboard.current.aKey.isPressed ? -1 : 0) + (Keyboard.current.dKey.isPressed ? 1 : 0);
-            input += (Keyboard.current.wKey.isPressed ? Vector2.one : Vector2.zero) - (Keyboard.current.sKey.isPressed ? Vector2.one : Vector2.zero);
+            input.x += (Keyboard.current.dKey.isPressed ? 1 : 0) + (Keyboard.current.aKey.isPressed ? -1 : 0);
+            input.y += (Keyboard.current.wKey.isPressed ? 1 :0) + (Keyboard.current.sKey.isPressed ? -1 : 0);
+            if (input.x != 0)
+            {
+                _mainSprRe.flipX = input.x < 0;
+            }
         }
-        _rb.linearVelocity = input * _walkSpd;
+        _rb.linearVelocity = Vector2.ClampMagnitude(input, 1) * _walkSpd;
     }
 }
