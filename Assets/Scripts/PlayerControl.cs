@@ -11,6 +11,7 @@ public sealed class PlayerControl : Singleton<PlayerControl>
     [SerializeField] private Sprite _sprDown;
     [SerializeField] private Animator _animator;
     private bool _canWalk = true;
+    public int questsCompleted = 0;
     public void SetCanWalk(bool value)
     {
         _canWalk = value;
