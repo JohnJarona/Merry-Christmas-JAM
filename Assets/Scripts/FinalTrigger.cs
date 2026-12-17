@@ -1,13 +1,10 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class FinalTrigger : MonoBehaviour
 {
     [SerializeField] private GameObject _pressKeyObj;
-    [SerializeField] private Black startFinalObj;
-    [SerializeField] private TextScript dialogue;
-    [SerializeField] private List<string> dialoguelist;
+    [SerializeField] private FinalCutscene _finalScr;
     private bool _canActivate;
     private bool isFinalPlaying;
     private void Start()
@@ -18,7 +15,7 @@ public class FinalTrigger : MonoBehaviour
     {
         if (isFinalPlaying) return;
 
-        if (collider.CompareTag("PlayerTag") && PlayerControl.Instance.questsCompleted == 2)
+        if (collider.CompareTag("PlayerTag") && !MinigamesManager.Instance.IsDoneAllMgs)
             SetActivePressKey(true);
     }
     private void OnTriggerExit2D(Collider2D collider)
@@ -32,14 +29,12 @@ public class FinalTrigger : MonoBehaviour
     {
         if (!_canActivate) return;
 
-        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame && !isFinalPlaying)
+        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
         {
-            isFinalPlaying = true;
             SetActivePressKey(false);
-            startFinalObj.startBlack();
             PlayerControl.Instance.SetCanWalk(false);
             
-            dialogue.PlayString(dialoguelist);
+            _finalScr.StartAnimation();
         }
     }
     private void SetActivePressKey(bool value)
