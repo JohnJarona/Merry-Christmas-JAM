@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -10,6 +11,8 @@ public class TextScript : MonoBehaviour
     [SerializeField] private TextMeshProUGUI textMesh;
     private string textGoal = "";
     [SerializeField] private float timeForSymbol;
+    private List<string> texts;
+    private int textIndex = 0;
     
     private void Update()
     {
@@ -20,15 +23,26 @@ public class TextScript : MonoBehaviour
         }
         else if (Keyboard.current != null && Keyboard.current.enterKey.wasPressedThisFrame && textMesh.text == textGoal)
         {
-            textGoal = "";
-            textMesh.text = textGoal;
+            if (textIndex < texts.Count - 1)
+            {
+                textIndex++;
+                textGoal = texts[textIndex];
+                textMesh.text = "";
+                StartCoroutine(PlayText());
+            }
+            else
+            {
+                textGoal = "";
+                textMesh.text = textGoal;
+            }
         }
     }
 
-    public void PlayString(string inputString)
+    public void PlayString(List<string> inputString)
     {
+        texts = inputString;
         Debug.Log(inputString);
-        textGoal = inputString;
+        textGoal = inputString[0];
         textMesh.text = "";
         StartCoroutine(PlayText());
     }

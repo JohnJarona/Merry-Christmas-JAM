@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,6 +7,7 @@ public class FinalTrigger : MonoBehaviour
     [SerializeField] private GameObject _pressKeyObj;
     [SerializeField] private Black startFinalObj;
     [SerializeField] private TextScript dialogue;
+    [SerializeField] private List<string> dialoguelist;
     private bool _canActivate;
     private bool isFinalPlaying;
     private void Start()
@@ -36,7 +38,8 @@ public class FinalTrigger : MonoBehaviour
             SetActivePressKey(false);
             startFinalObj.startBlack();
             PlayerControl.Instance.SetCanWalk(false);
-            dialogue.PlayString("ehh... I'm so tired (");
+            
+            dialogue.PlayString(dialoguelist);
         }
     }
     private void SetActivePressKey(bool value)
