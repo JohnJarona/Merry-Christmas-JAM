@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public sealed class PlayerControl : Singleton<PlayerControl>
 {
@@ -31,20 +32,29 @@ public sealed class PlayerControl : Singleton<PlayerControl>
             {
                 if (input.y == 0)
                 {
-                    _mainSprRe.sprite = _sprSide;
+                    _animator.Play("go2");
                 }
                 else if (input.y > 0)
                 {
-                    _mainSprRe.sprite = _sprUp;
+                    _animator.Play("Go2Up");
                 }
-                else
-                {
-                    _mainSprRe.sprite = _sprDown;
-                }
+            //    else
+            //    {
+            //        _mainSprRe.sprite = _sprDown;
+            //    }
                 if (input.x != 0)
                 {
-                    _mainSprRe.flipX = input.x > 0;
+                    _mainSprRe.flipX = input.x < 0;
                 }
+            }
+            else
+            {
+                _animator.Play("idle");
+            }
+
+            if (Keyboard.current.f12Key.isPressed)
+            {
+                SceneManager.LoadScene(0);
             }
         }
         _rb.linearVelocity = Vector2.ClampMagnitude(input, 1) * _walkSpd;

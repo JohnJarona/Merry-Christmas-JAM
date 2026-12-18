@@ -15,7 +15,7 @@ public class FinalTrigger : MonoBehaviour
     {
         if (isFinalPlaying) return;
 
-        if (collider.CompareTag("PlayerTag") && !MinigamesManager.Instance.IsDoneAllMgs)
+        if (collider.CompareTag("PlayerTag") && MinigamesManager.Instance.IsDoneAllMgs)
             SetActivePressKey(true);
     }
     private void OnTriggerExit2D(Collider2D collider)

@@ -12,6 +12,8 @@ namespace Minigames.NewYearTree
         [SerializeField] private Transform _toysRoot;
         [SerializeField] private int _toysNeedToPlace = 5;
         [SerializeField] private TMP_Text _toysCounterText;
+        [SerializeField] private SpriteRenderer tree;
+        [SerializeField] private Sprite newtree;
         private bool _isHoldingToy;
         private Toy _holdingToy;
         private int _toysPlaced;
@@ -55,6 +57,10 @@ namespace Minigames.NewYearTree
         }
         protected override bool WinCondition()
         {
+            if (_toysPlaced == _toysNeedToPlace)
+            {
+                tree.sprite = newtree;
+            }
             return _toysPlaced == _toysNeedToPlace;
         }
     }

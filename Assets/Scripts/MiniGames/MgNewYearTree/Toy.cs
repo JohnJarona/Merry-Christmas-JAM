@@ -1,4 +1,8 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
+using Random = UnityEngine.Random;
 
 namespace Minigames.NewYearTree
 {
@@ -7,6 +11,16 @@ namespace Minigames.NewYearTree
         [SerializeField] private RectTransform _mainRect;
         private bool _isFalling;
         private float _gravity;
+        public List<Sprite> toyImages;
+        [SerializeField] private Image _toyimage;
+
+        private void Awake()
+        {
+            int rndI = 0;
+            rndI = Random.Range(0, toyImages.Count);
+            _toyimage.sprite = toyImages[rndI];
+        }
+
         protected override void OnRelease()
         {
             _isFalling = true;
